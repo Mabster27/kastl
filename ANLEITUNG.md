@@ -57,7 +57,8 @@ In Anki am PC: **Datei → Exportieren**, Format „Anki-Kartenstapel (.apkg)“
 - **Sicherung:** *Einstellungen → Alles exportieren* erzeugt eine `.apkg`, die Kastl und Anki lesen können. Mach das ab und zu.
 - **Wer gewinnt?** Änderst du dieselbe Karte auf zwei Geräten, zählt die spätere Änderung. Antworten von beiden Geräten bleiben erhalten.
 - **Nicht übernommen:** Skripte (JavaScript) in Kartenvorlagen, LaTeX-Formeln (werden als Text angezeigt), Filterdecks (Karten kommen in ihr Stammdeck), Deck-Optionen.
-- **Tasten am PC:** Leertaste zeigt die Antwort, 1 bis 4 bewertet, Z macht rückgängig, E bearbeitet.
+- **Tasten am PC:** Leertaste zeigt die Antwort, 1 bis 4 bewertet, Z macht rückgängig, E bearbeitet, F fragt Claude.
+- **Frag Claude:** kopiert Karte und Frage und öffnet Claude (läuft über dein normales Claude-Konto, ohne Zusatzkosten). Die Antwort fügst du in Kastl ein, wenn sie auf die Rückseite soll.
 
 ## Selbst weiterentwickeln
 

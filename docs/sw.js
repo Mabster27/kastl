@@ -1,5 +1,5 @@
 // Hält die App auf dem Gerät vor, damit sie ohne Internet startet.
-const VERSION = 'kastl-5d9be7d517', FILES = ["./","app.css","app.js","config.js","familjen-ext.woff2","familjen.woff2","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest","sql-wasm.wasm"];
+const VERSION = 'kastl-d9f29e704e', FILES = ["./","app.css","app.js","config.js","familjen-ext.woff2","familjen.woff2","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest","sql-wasm.wasm"];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

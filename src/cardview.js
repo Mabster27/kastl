@@ -20,6 +20,7 @@ img,video,svg{max-width:100%;max-height:56vh;height:auto;border-radius:6px}
 hr{border:0;border-top:2px dashed var(--line);margin:1.4em 0}
 .cloze{font-weight:700;color:var(--blue)}ul,ol{text-align:left;display:inline-block;margin:.4em 0;padding-left:1.3em}
 details summary{cursor:pointer;color:var(--blue)}audio{width:min(100%,320px)}a{color:var(--blue)}
+ul,ol{max-width:100%}.kastl-zusatz{margin-top:1.4rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.85em;text-align:left}
 table{margin:auto;border-collapse:collapse}td,th{border:1px solid var(--line);padding:.25em .5em}
 .io{position:relative;display:inline-block;line-height:0;max-width:100%}.io img{max-height:62vh;border-radius:6px}
 .io .m{position:absolute;box-sizing:border-box;background:var(--mask);border:1.5px solid var(--ink);border-radius:4px;padding:0;margin:0}
@@ -92,6 +93,9 @@ export async function show(el, card, answer, note = get('notes', card.nid)) {
   const io = isOcclusion(nt, note);
   const body = h(`div.card.card${card.ord + 1}`);
   body.append(io ? occlusion(note, card, answer) : clean(sounds(html(card, answer, note))));
+  // Ergänzungen von Claude nie auf der Frageseite verraten, auf der Antwortseite ganz unten zeigen
+  const extra = [...body.querySelectorAll('.kastl-zusatz')]; extra.forEach(e => e.remove());
+  if (answer) body.append(...extra);
   await hydrate(body); fixInline(body);
   root.replaceChildren(h('style', BASE), h('style', tame(nt.css)), body);
   if (answer && !io) root.querySelector('#answer')?.scrollIntoView?.({ block: 'nearest' });

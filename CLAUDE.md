@@ -13,6 +13,8 @@ Karteikarten-App als Ersatz für Anki. Web-App (PWA) für Windows, iPhone und iP
 - Kartentypen: Vorderseite/Rückseite und Bildabdeckung. Importierte Lückentexte werden angezeigt.
 - Abgleich über Dropbox oder OneDrive, kein eigener Server. OneDrive verlangt bei Web-Apps alle 24 Stunden eine neue Anmeldung.
 
+- Keine laufenden Zusatzkosten: KI nur über Kopieren und Öffnen von Claude (`src/tutor.js`), keine API.
+
 ## Aufbau
 - JavaScript ohne Framework, esbuild. `npm install`, `npm run build` erzeugt `docs/` (GitHub Pages liefert diesen Ordner aus). `docs/` nach jeder Änderung neu bauen und mit committen, nie von Hand bearbeiten.
 - `src/store.js` IndexedDB + Arbeitsspeicher; jeder Datensatz hat `mod`, Gelöschtes bleibt als `{ id, mod, del: 1 }`.

@@ -3,6 +3,7 @@ import { get, onChange, save, setPref, pref, deckIds } from './store.js';
 import { queue, pick, preview, answer, today } from './scheduler.js';
 import { show } from './cardview.js';
 import { editNote } from './editor.js';
+import { askClaude } from './tutor.js';
 import { h, icon, toast } from './ui.js';
 import { span, plural, dayStart } from './util.js';
 
@@ -14,6 +15,7 @@ export function study(deck, leave) {
   const face = h('div.face'), bar = h('i'), left = h('span.left'), dock = h('div.dock');
   const undoBtn = h('button.round', { onclick: back, 'aria-label': 'Rückgängig', title: 'Rückgängig (Z)' }, icon('undo'));
   const editBtn = h('button.quiet', { onclick: edit }, 'Bearbeiten'), suspBtn = h('button.quiet', { onclick: suspend, title: 'Diese Karte nicht mehr abfragen' }, 'Aussetzen');
+  const askBtn = h('button.quiet', { onclick: ask, title: 'Frag Claude (F)' }, 'Frag Claude');
   const paper = h('article.paper', { onclick: () => !open && card && reveal() }, face);
   const el = h('section.study',
     h('header', h('button.round', { onclick: quit, 'aria-label': 'Lernen beenden' }, icon('close')), h('div.track', bar), left, undoBtn),
@@ -28,12 +30,12 @@ export function study(deck, leave) {
     if (!card) return finish(q);
     paper.hidden = false; open = false; shownAt = Date.now(); paper.classList.remove('open');
     show(face, card, false); paper.scrollTop = 0;
-    dock.replaceChildren(h('button.btn.main.big', { onclick: reveal }, 'Antwort zeigen'), h('div.row.mid', editBtn, suspBtn));
+    dock.replaceChildren(h('button.btn.main.big', { onclick: reveal }, 'Antwort zeigen'), h('div.row.mid', askBtn, editBtn, suspBtn));
   }
   function reveal() {
     if (open) return; open = true; paper.classList.add('open');
     show(face, card, true); options = preview(card);
-    dock.replaceChildren(h('div.rate', options.map((o, i) => h('button.r' + (i + 1), { onclick: () => rate(i + 1), title: `Taste ${i + 1}` }, h('b', NAMES[i]), h('span', span(o.wait))))), h('div.row.mid', editBtn, suspBtn));
+    dock.replaceChildren(h('div.rate', options.map((o, i) => h('button.r' + (i + 1), { onclick: () => rate(i + 1), title: `Taste ${i + 1}` }, h('b', NAMES[i]), h('span', span(o.wait))))), h('div.row.mid', askBtn, editBtn, suspBtn));
   }
   async function rate(r) {
     if (busy || !open) return; busy = true;
@@ -54,6 +56,7 @@ export function study(deck, leave) {
     toast('Karte ausgesetzt', 'Rückgängig', () => { if (undo.at(-1) === u) back(); }); next();
   }
   async function edit() { const was = open; await editNote(get('notes', card.nid), card.did); if (!get('cards', card.id)) return next(); await show(face, card, was); }
+  function ask() { const c = card; askClaude(c, open, () => { if (card?.id === c.id) show(face, card, open); }); }
   function finish(q) {
     paper.hidden = true; card = null; const t = today();
     const wait = q.later[0];
@@ -69,7 +72,7 @@ export function study(deck, leave) {
     if (document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === ' ' || e.key === 'Enter') { if (!card) return; e.preventDefault(); open ? rate(3) : reveal(); }
     else if (open && /^[1-4]$/.test(e.key)) rate(+e.key);
-    else if (e.key === 'z') back(); else if (e.key === 'e' && card) edit(); else if (e.key === 'Escape') quit();
+    else if (e.key === 'z') back(); else if (e.key === 'e' && card) edit(); else if (e.key === 'f' && card) { e.preventDefault(); ask(); } else if (e.key === 'Escape') quit();
   }
   function quit() { clearTimeout(timer); removeEventListener('keydown', key); leave(); }
   addEventListener('keydown', key); next();
