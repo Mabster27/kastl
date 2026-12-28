@@ -27,7 +27,7 @@ Du brauchst **einen** der beiden Anbieter:
 
 1. https://www.dropbox.com/developers/apps → **Create app**
 2. **Scoped access**, dann **App folder**, einen Namen vergeben (muss weltweit einmalig sein, z. B. `Kastl-JT`).
-3. Reiter **Permissions**: `files.content.read` und `files.content.write` ankreuzen, **Submit**.
+3. Reiter **Permissions**: `files.metadata.read`, `files.content.read` und `files.content.write` ankreuzen, **Submit**.
 4. Reiter **Settings**: bei **Redirect URIs** die Adresse deiner App eintragen, genau so, wie sie in Kastl unter *Einstellungen → Geräte abgleichen* steht (mit `/` am Ende).
 5. Den **App key** kopieren (nicht das App secret).
 
