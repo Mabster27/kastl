@@ -25,6 +25,9 @@ Karteikarten-App als Ersatz für Anki. Web-App (PWA) für Windows, iPhone und iP
 ## Tests
 `pip install anki playwright`, dann `python3 test/fixtures.py /tmp/fx` (erzeugt Decks mit dem echten Anki), `python3 test/run.py` (Import, Export, Abgleich mit nachgebauten Cloud-Servern), `python3 test/ui.py` (Bedienung, Bildschirmfotos in /tmp/s).
 
+## Stand
+- Seit 28.12.2026 online unter https://mabster27.github.io/kastl/ und vom Besitzer auf Windows und iOS mit Dropbox-Abgleich in Betrieb. Die Karten dort sind echt: Änderungen an Speicher oder Abgleich vorher gründlich testen.
+- OneDrive ist eingebaut, aber nicht eingerichtet und nie mit echtem Konto getestet.
+
 ## Offen
-- Test auf echtem iPhone/iPad und mit echtem Cloud-Konto
 - LaTeX-Formeln, eigener Editor für Lückentexte
